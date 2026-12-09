@@ -18,7 +18,11 @@
                 @forelse ($place->images as $image)
                     <img src="{{ $image->path ? asset('storage/'.$image->path) : $image->url }}" alt="{{ $image->label ?: $place->name }}" loading="lazy">
                 @empty
-                    <div class="place-image-placeholder"><span>✳</span><small>Discover Ondo</small></div>
+                    @if ($place->fallback_image_url)
+                        <img src="{{ $place->fallback_image_url }}" alt="{{ $place->fallback_image_label }}" loading="lazy">
+                    @else
+                        <div class="place-image-placeholder"><span>✳</span><small>Discover Ondo</small></div>
+                    @endif
                 @endforelse
             </div>
             <div class="detail-copy">

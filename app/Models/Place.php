@@ -13,7 +13,17 @@ class Place extends Model
         'address',
         'lat',
         'lng',
+        'is_featured',
+        'featured_order',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'is_featured' => 'boolean',
+            'featured_order' => 'integer',
+        ];
+    }
 
     public function images()
     {

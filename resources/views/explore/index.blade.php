@@ -11,16 +11,18 @@
 <body>
     <header class="topbar"><div class="topbar-inner"><a class="brand" href="{{ route('home') }}"><img class="brand-mark" src="{{ asset('ondo-sun-mark.svg') }}" alt=""><span>Explore Ondo</span></a><nav class="topbar-links" aria-label="Main navigation"><a href="{{ route('home') }}">Home</a><a href="{{ route('explore.index') }}">Places</a><a href="{{ route('explore.index', ['category' => 'events']) }}">Festivals</a><a href="{{ route('about-ondo') }}">About Ondo</a><a href="{{ route('people-businesses') }}">People & businesses</a></nav><a class="topbar-cta" href="{{ route('home') }}#newsletter">Stay connected ↗</a></div></header>
     <main class="content-width directory-page">
-        <p class="section-kicker">Ondo City directory</p>
+        @if ($selectedCategory)
+            <a class="directory-back" href="{{ route('explore.index') }}">← Back to all places</a>
+        @endif
         <h1 class="directory-title">{{ $selectedCategory ? $categories[$selectedCategory] : 'Explore all places' }}</h1>
-        <p class="directory-intro">Find useful places and local favourites across Ondo City.</p>
-        <aside class="people-promo"><div><p class="section-kicker">Stories behind the city</p><p>Meet notable people and discover businesses with roots in Ondo.</p></div><a class="text-link" href="{{ route('people-businesses') }}">Meet the people & businesses <span aria-hidden="true">→</span></a></aside>
         <form class="directory-search" method="get" action="{{ route('explore.index') }}">
             @if ($selectedCategory)<input type="hidden" name="category" value="{{ $selectedCategory }}">@endif
             <label class="sr-only" for="place-search">Search places</label><input id="place-search" type="search" name="q" value="{{ $search }}" placeholder="Search places, areas or services">
-            <button type="submit">Search</button>
+            <button class="directory-search-button" type="submit">Search</button>
         </form>
-        <nav class="directory-filters" aria-label="Filter places by category"><a class="{{ $selectedCategory === null ? 'is-active' : '' }}" href="{{ route('explore.index') }}">All places</a>@foreach ($categories as $slug => $label)<a class="{{ $selectedCategory === $slug ? 'is-active' : '' }}" href="{{ route('explore.index', ['category' => $slug]) }}">{{ $label }}</a>@endforeach</nav>
+        @unless ($selectedCategory)
+            <nav class="directory-filters" aria-label="Filter places by category"><a class="is-active" href="{{ route('explore.index') }}">All places</a>@foreach ($categories as $slug => $label)<a href="{{ route('explore.index', ['category' => $slug]) }}">{{ $label }}</a>@endforeach</nav>
+        @endunless
         @if ($selectedCategory === 'motor-parks')
             <section class="directory-feature" aria-labelledby="transport-title">
                 <p class="section-kicker">Getting around Ondo</p><h2 id="transport-title">Motor parks & transport points</h2>
@@ -32,18 +34,6 @@
                 </div>
                 <p class="source-note">Park names reported by <a href="https://tribuneonlineng.com/ondo-lawmaker-makinde-lays-foundation-of-four-ultra-mordern-motor-parks/" target="_blank" rel="noopener noreferrer">Nigerian Tribune</a>.</p>
             </section>
-        @elseif ($selectedCategory === 'events')
-            <section class="directory-feature" aria-labelledby="festival-title">
-                <p class="section-kicker">Living traditions</p><h2 id="festival-title">Festivals of Ondo Kingdom</h2>
-                <p class="directory-intro">Festival dates are set by local organisers and traditional authorities. Confirm this year’s programme before making travel plans.</p>
-                <div class="directory-feature-grid">
-                    <article class="directory-feature-card"><p class="place-location">Annual · December</p><h3>Ekimogun Day</h3><p>A homecoming celebration of Ondo heritage, with cultural performances, community events and royal appearances.</p></article>
-                    <article class="directory-feature-card"><p class="place-location">Traditional festival</p><h3>Ogun Festival</h3><p>A major Ondo Kingdom festival honouring Ogun, with ceremonies and cultural observances.</p></article>
-                    <article class="directory-feature-card"><p class="place-location">Traditional festival · July season</p><h3>Odun Oba (Odunbami)</h3><p>A new-year and planting-season celebration in which the community pays homage to the Osemawe.</p></article>
-                    <article class="directory-feature-card"><p class="place-location">Ondo cultural calendar</p><h3>Agheregbe Festival</h3><p>A traditional celebration associated with the Ondo Kingdom’s history and warrior heritage.</p></article>
-                </div>
-                <p class="source-note">Sources: <a href="https://oedcondo.com/events/" target="_blank" rel="noopener noreferrer">Ondo Ekimogun Dynamic Club</a>, <a href="https://oecsonline.com/entertainment/2025/07/odun-oba-2025/" target="_blank" rel="noopener noreferrer">OECS Online</a>, and <a href="https://www.thehopenewspaper.com/ondo-celebrates-20-years-of-osemawe-coronation/" target="_blank" rel="noopener noreferrer">The Hope Newspaper</a>.</p>
-            </section>
         @endif
         <div class="directory-results"><span>{{ $places->total() }} {{ \Illuminate\Support\Str::plural('place', $places->total()) }}</span>@if ($search)<span>matching “{{ $search }}”</span>@endif</div>
         @if ($places->isNotEmpty())
@@ -54,17 +44,32 @@
                             @php($coverImage = $place->images->first())
                             <a class="place-image-wrap" href="{{ route('explore.show', $place) }}"><img class="place-image" src="{{ $coverImage->path ? asset('storage/'.$coverImage->path) : $coverImage->url }}" alt="{{ $coverImage->label ?: $place->name }}" loading="lazy"></a>
                         @else
-                            <a class="place-image-placeholder" href="{{ route('explore.show', $place) }}"><span>✳</span><small>Discover Ondo</small></a>
+                            @if ($place->fallback_image_url)
+                                <a class="place-image-wrap" href="{{ route('explore.show', $place) }}"><img class="place-image" src="{{ $place->fallback_image_url }}" alt="{{ $place->fallback_image_label }}" loading="lazy"></a>
+                            @else
+                                <a class="place-image-placeholder" href="{{ route('explore.show', $place) }}"><span>✳</span><small>Discover Ondo</small></a>
+                            @endif
                         @endif
                         @php($mapDestination = $place->lat !== null && $place->lng !== null ? $place->lat.','.$place->lng : $place->name.', '.$place->address.', Ondo, Nigeria')
                         <div class="place-card-body"><p class="place-location">{{ $categories[$place->category] ?? 'Ondo City' }}</p><h2><a href="{{ route('explore.show', $place) }}">{{ $place->name }}</a></h2><p class="place-description">{{ \Illuminate\Support\Str::limit($place->description, 125) }}</p><div class="place-card-actions"><a class="place-action" href="{{ route('explore.show', $place) }}">View details <span>→</span></a><a class="place-action" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ urlencode($mapDestination) }}" target="_blank" rel="noopener noreferrer">Directions ↗</a></div></div>
                     </article>
                 @endforeach
             </div>
-            <div class="directory-pagination">{{ $places->links() }}</div>
+            @if ($places->lastPage() > 1)
+                <nav class="directory-pagination" aria-label="Places pages">
+                    @for ($page = 1; $page <= min(4, $places->lastPage()); $page++)
+                        @if ($page === $places->currentPage())
+                            <span class="is-current" aria-current="page">{{ $page }}</span>
+                        @else
+                            <a href="{{ $places->url($page) }}" aria-label="Page {{ $page }}">{{ $page }}</a>
+                        @endif
+                    @endfor
+                </nav>
+            @endif
         @elseif (!in_array($selectedCategory, ['motor-parks', 'events'], true))
             <div class="empty-places"><span>✳</span><h3>No places found yet</h3><p>Try another category or search term, or check back as the city guide grows.</p><a class="text-link" href="{{ route('explore.index') }}">View all places →</a></div>
         @endif
+        <aside class="people-promo"><div><p class="section-kicker">Stories behind the city</p><p>Meet notable people and discover businesses with roots in Ondo.</p></div><a class="text-link" href="{{ route('people-businesses') }}">Meet the people & businesses <span aria-hidden="true">→</span></a></aside>
     </main>
     @include('partials.public-footer')
 </body>

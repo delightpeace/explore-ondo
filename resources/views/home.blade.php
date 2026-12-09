@@ -63,7 +63,7 @@
         <section class="places-section" id="places">
             <div class="content-width">
                 <div class="section-heading">
-                    <div><p class="section-kicker">A few good places to begin</p><h2>Discover places in Ondo</h2></div>
+                    <div><p class="section-kicker">A few good places to begin</p><h2>Popular places in Ondo</h2></div>
                     <a class="text-link" href="{{ route('explore.index') }}">See all places <span aria-hidden="true">→</span></a>
                 </div>
 
@@ -77,7 +77,11 @@
                                         <img class="place-image" src="{{ $coverImage->path ? asset('storage/'.$coverImage->path) : $coverImage->url }}" alt="{{ $coverImage->label ?: $place->name }}" loading="lazy">
                                     </div>
                                 @else
-                                    <div class="place-image-placeholder"><span>✳</span><small>Discover Ondo</small></div>
+                                    @if ($place->fallback_image_url)
+                                        <div class="place-image-wrap"><img class="place-image" src="{{ $place->fallback_image_url }}" alt="{{ $place->fallback_image_label }}" loading="lazy"></div>
+                                    @else
+                                        <div class="place-image-placeholder"><span>✳</span><small>Discover Ondo</small></div>
+                                    @endif
                                 @endif
                                 <div class="place-card-body">
                                     <p class="place-location">Ondo City</p>

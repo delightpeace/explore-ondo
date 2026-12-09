@@ -5,12 +5,14 @@ use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ExploreController;
 use App\Http\Controllers\FeaturedProfileController;
+use App\Http\Controllers\FeaturedPlaceController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\AdminProfileController;
 use App\Http\Controllers\PlaceController;
 use App\Http\Controllers\PlaceImageController;
 use App\Http\Middleware\SuperAdminAccess;
+use App\Http\Middleware\TrackSiteVisits;
 use Illuminate\Support\Facades\Route;
 
 // Route::get('test-email', function (){
@@ -20,17 +22,17 @@ use Illuminate\Support\Facades\Route;
 //    ]);
 // });
 
-Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/', [HomeController::class, 'index'])->middleware(TrackSiteVisits::class)->name('home');
 Route::post('/newsletter/subscribe', NewsletterController::class)
     ->middleware('throttle:5,1')
     ->name('newsletter.subscribe');
 Route::get('/newsletter/subscribers', [NewsletterController::class, 'index'])
     ->middleware(SuperAdminAccess::class)
     ->name('newsletter.subscribers');
-Route::get('/explore', [ExploreController::class, 'index'])->name('explore.index');
-Route::get('/places/{place}', [ExploreController::class, 'show'])->name('explore.show');
-Route::get('/about-ondo', [ExploreController::class, 'aboutOndo'])->name('about-ondo');
-Route::get('/people-and-businesses', [ExploreController::class, 'peopleAndBusinesses'])->name('people-businesses');
+Route::get('/explore', [ExploreController::class, 'index'])->middleware(TrackSiteVisits::class)->name('explore.index');
+Route::get('/places/{place}', [ExploreController::class, 'show'])->middleware(TrackSiteVisits::class)->name('explore.show');
+Route::get('/about-ondo', [ExploreController::class, 'aboutOndo'])->middleware(TrackSiteVisits::class)->name('about-ondo');
+Route::get('/people-and-businesses', [ExploreController::class, 'peopleAndBusinesses'])->middleware(TrackSiteVisits::class)->name('people-businesses');
 
 Route::get('/signup', [AuthController::class, 'signupForm'])->name('signup');
 Route::post('/signup', [AuthController::class, 'signup'])
@@ -96,6 +98,13 @@ Route::put('/admin/featured-profiles/{profile}', [FeaturedProfileController::cla
 Route::delete('/admin/featured-profiles/{profile}', [FeaturedProfileController::class, 'destroy'])
     ->middleware(SuperAdminAccess::class)
     ->name('admin.featured-profiles.destroy');
+
+Route::get('/admin/featured-places', [FeaturedPlaceController::class, 'index'])
+    ->middleware(SuperAdminAccess::class)
+    ->name('admin.featured-places');
+Route::put('/admin/featured-places', [FeaturedPlaceController::class, 'update'])
+    ->middleware(SuperAdminAccess::class)
+    ->name('admin.featured-places.update');
 
 // Add a place
 Route::post('/places/add', [PlaceController::class, 'addPlace'])

@@ -28,8 +28,10 @@ class ExploreController extends Controller
                 });
             })
             ->orderBy('name')
-            ->paginate(12)
+            ->paginate(8)
             ->withQueryString();
+
+        $places->getCollection()->each(fn (Place $place) => $this->addFallbackImage($place));
 
         return view('explore.index', [
             'places' => $places,
@@ -42,6 +44,7 @@ class ExploreController extends Controller
     public function show(Place $place): View
     {
         $place->load('images');
+        $this->addFallbackImage($place);
 
         return view('explore.show', [
             'place' => $place,
@@ -61,13 +64,28 @@ class ExploreController extends Controller
             ->whereIn('category', ['food', 'stays', 'markets', 'services', 'health'])
             ->orderBy('name')
             ->get();
+        $businesses->each(fn (Place $place) => $this->addFallbackImage($place));
         $people = FeaturedProfile::where('type', 'person')->orderBy('sort_order')->orderBy('name')->get();
         $featuredBusinesses = FeaturedProfile::where('type', 'business')->orderBy('sort_order')->orderBy('name')->get();
+
+        $people->each(function (FeaturedProfile $profile): void {
+            $profile->image_url = $profile->image_url ?: config('explore_images.profiles.'.$profile->name);
+        });
+        $featuredBusinesses->each(function (FeaturedProfile $profile): void {
+            $profile->image_url = $profile->image_url ?: config('explore_images.profiles.'.$profile->name);
+        });
 
         return view('explore.people-businesses', [
             'businesses' => $businesses,
             'people' => $people,
             'featuredBusinesses' => $featuredBusinesses,
         ]);
+    }
+
+    private function addFallbackImage(Place $place): void
+    {
+        $image = config('explore_images.places.'.strtolower(trim($place->name)));
+        $place->setAttribute('fallback_image_url', $image['url'] ?? null);
+        $place->setAttribute('fallback_image_label', $image['label'] ?? $place->name);
     }
 }

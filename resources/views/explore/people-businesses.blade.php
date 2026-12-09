@@ -67,6 +67,8 @@
                         <article class="business-card">
                             @if ($business->images->isNotEmpty())
                                 <a class="business-image" href="{{ route('explore.show', $business) }}"><img src="{{ asset('storage/' . $business->images->first()->path) }}" alt="{{ $business->images->first()->label ?: $business->name }}" loading="lazy"></a>
+                            @elseif ($business->fallback_image_url)
+                                <a class="business-image" href="{{ route('explore.show', $business) }}"><img src="{{ $business->fallback_image_url }}" alt="{{ $business->fallback_image_label }}" loading="lazy"></a>
                             @else
                                 <a class="business-placeholder" href="{{ route('explore.show', $business) }}" aria-label="View {{ $business->name }}"><span>✳</span></a>
                             @endif
