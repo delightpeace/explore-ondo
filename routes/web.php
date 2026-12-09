@@ -7,6 +7,7 @@ use App\Http\Controllers\ExploreController;
 use App\Http\Controllers\FeaturedProfileController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NewsletterController;
+use App\Http\Controllers\AdminProfileController;
 use App\Http\Controllers\PlaceController;
 use App\Http\Controllers\PlaceImageController;
 use App\Http\Middleware\SuperAdminAccess;
@@ -59,6 +60,16 @@ Route::get('/places', [PlaceController::class, 'index'])
 Route::get('/admin', [AdminDashboardController::class, 'index'])
     ->middleware(SuperAdminAccess::class)
     ->name('admin.dashboard');
+
+Route::get('/admin/profile', [AdminProfileController::class, 'edit'])
+    ->middleware(SuperAdminAccess::class)
+    ->name('admin.profile');
+Route::put('/admin/profile', [AdminProfileController::class, 'update'])
+    ->middleware(SuperAdminAccess::class)
+    ->name('admin.profile.update');
+Route::put('/admin/profile/password', [AdminProfileController::class, 'updatePassword'])
+    ->middleware(SuperAdminAccess::class)
+    ->name('admin.profile.password');
 
 Route::get('/admin/categories', [CategoryController::class, 'index'])
     ->middleware(SuperAdminAccess::class)

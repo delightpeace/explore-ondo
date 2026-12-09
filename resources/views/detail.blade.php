@@ -185,7 +185,7 @@
             <div class="photo-grid">
                 @foreach ($place->images as $image)
                     <div class="photo-item">
-                        <img src="{{ $image->path ? asset('storage/' . $image->path) : asset($image->url) }}" alt="{{ $image->label ?: $place->name }}">
+                        <img src="{{ $image->path ? asset('storage/'.$image->path) : (\Illuminate\Support\Str::startsWith($image->url, 'http') ? $image->url : asset($image->url)) }}" alt="{{ $image->label ?: $place->name }}">
                         <form action="{{ route('places.image.delete', [$place->id, $image->id]) }}" method="post" onsubmit="return confirm('Remove this photo from the place?')">
                             @csrf
                             @method('DELETE')

@@ -74,7 +74,7 @@
                                 @if ($place->images->isNotEmpty())
                                     @php($coverImage = $place->images->first())
                                     <div class="place-image-wrap">
-                                        <img class="place-image" src="{{ asset('storage/' . $coverImage->path) }}" alt="{{ $coverImage->label ?: $place->name }}" loading="lazy">
+                                        <img class="place-image" src="{{ $coverImage->path ? asset('storage/'.$coverImage->path) : $coverImage->url }}" alt="{{ $coverImage->label ?: $place->name }}" loading="lazy">
                                     </div>
                                 @else
                                     <div class="place-image-placeholder"><span>✳</span><small>Discover Ondo</small></div>
@@ -86,7 +86,8 @@
                                     @if ($place->address)
                                         <p class="place-address"><span aria-hidden="true">⌖</span> {{ $place->address }}</p>
                                     @endif
-                                    <a class="place-action" href="https://www.google.com/maps/search/?api=1&query={{ $place->lat !== null && $place->lng !== null ? urlencode($place->lat . ',' . $place->lng) : urlencode($place->name . ', ' . $place->address . ', Ondo, Nigeria') }}" target="_blank" rel="noopener noreferrer">View on map <span aria-hidden="true">↗</span></a>
+                                    @php($mapDestination = $place->lat !== null && $place->lng !== null ? $place->lat.','.$place->lng : $place->name.', '.$place->address.', Ondo, Nigeria')
+                                    <a class="place-action" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ urlencode($mapDestination) }}" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a>
                                 </div>
                             </article>
                         @endforeach
@@ -108,6 +109,16 @@
             <p class="quote-caption">Your next chapter starts in Ondo</p>
         </section>
 
+        <section class="advertise-section content-width" aria-labelledby="advertise-title">
+            <div>
+                <p class="section-kicker">Grow with Explore Ondo</p>
+                <h2 id="advertise-title">Have a business or story to share?</h2>
+                <p>We welcome local businesses, notable people and community projects who would like to be featured or advertise on Explore Ondo.</p>
+            </div>
+            <a class="home-advertise-button" href="mailto:delightadebisi056@gmail.com?subject=Explore%20Ondo%20advertising%20enquiry">Reach out to us <span aria-hidden="true">↗</span></a>
+            <a class="home-advertise-email" href="mailto:delightadebisi056@gmail.com">delightadebisi056@gmail.com</a>
+        </section>
+
         <section class="newsletter" id="newsletter">
             <div class="newsletter-copy"><h2>A little sunshine in your inbox.</h2><p>Get destination ideas, local stories and trip inspiration from Ondo.</p></div>
             <form class="newsletter-form" action="{{ route('newsletter.subscribe') }}" method="post">
@@ -126,14 +137,7 @@
         </section>
     </main>
 
-    <footer class="public-footer">
-        <div class="public-footer-inner">
-            <div class="footer-brand-block"><a class="brand footer-brand" href="{{ route('home') }}"><img class="brand-mark" src="{{ asset('ondo-sun-mark.svg') }}" alt=""><span>Explore Ondo</span></a><p>Discover the Sunshine State.</p></div>
-            <nav class="footer-nav" aria-label="Footer navigation"><a href="{{ route('explore.index') }}">Explore places</a><a href="{{ route('about-ondo') }}">About Ondo</a><a href="{{ route('people-businesses') }}">People & businesses</a></nav>
-            <div class="footer-contact"><span>Made with care in Ondo, Nigeria</span><a href="mailto:hello@exploreondo.com">Contact</a></div>
-            <small class="footer-copyright">© {{ date('Y') }} Explore Ondo</small>
-        </div>
-    </footer>
+    @include('partials.public-footer')
     {{-- <p class="photo-credits">Image credits: <a href="https://commons.wikimedia.org/wiki/File:Traditional_local_market_
         in_ondo_city_of_Nigeria.jpg" target="_blank" rel="noopener noreferrer">Ondo City market — Agbadaola</a>; 
         <a href="https://commons.wikimedia.org/wiki/File:Iya_Alaje_Market,_Ondo.jpg" target="_blank" rel="noopener n

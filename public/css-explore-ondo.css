@@ -99,6 +99,17 @@ a { color: inherit; text-decoration: none; }
 .detail-copy h1 { margin: 10px 0; font: 600 43px/1.15 'Playfair Display', Georgia, serif; }
 .detail-address { margin: 0 0 23px; color: #69756b; font-size: 12px; }
 .detail-description { margin-bottom: 24px; color: #505e54; font-size: 14px; line-height: 1.9; white-space: pre-line; }
+.place-directions { margin-top: 34px; padding: 25px 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; border: 1px solid var(--line); border-radius: 9px; background: #f1f3eb; }
+.directions-copy { min-width: 0; }
+.directions-copy .section-kicker { margin: 0 0 7px; }
+.directions-copy h2 { margin: 0 0 7px; color: var(--ink); font: 600 24px/1.25 'Playfair Display', Georgia, serif; }
+.directions-copy > p:not(.section-kicker) { margin: 0 0 8px; color: var(--muted); font-size: 11px; }
+.directions-address { color: #59675d; font-size: 11px; }
+.directions-actions { display: flex; align-items: flex-end; flex-direction: column; gap: 11px; flex: 0 0 auto; }
+.directions-actions .button { border-radius: 6px; }
+.directions-actions .text-link { font-size: 10px; font-weight: 700; }
+.place-card-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.place-card-actions .place-action { font-size: 10px; }
 .directory-pagination nav { display: flex; justify-content: center; gap: 6px; }
 .directory-pagination nav a, .directory-pagination nav span { padding: 8px 12px; border: 1px solid var(--line); border-radius: 5px; background: white; font-size: 11px; }
 .directory-pagination nav [aria-current="page"] span { background: var(--green); color: white; }
@@ -130,6 +141,14 @@ a { color: inherit; text-decoration: none; }
 .quote-section blockquote { max-width: 850px; margin: 17px auto 13px; color: #34443a; font: 500 30px/1.5 'Playfair Display', Georgia, serif; }
 .quote-caption { margin: 0; color: #778179; font-size: 10px; letter-spacing: 1.8px; text-transform: uppercase; }
 .newsletter { display: block; width: min(750px, calc(100% - 22px)); margin: 0 auto 80px; padding: 52px 6.3%; border-radius: 9px; background: #153f31; color: #fff; }
+.advertise-section { margin: 0 auto 72px; padding: 34px 38px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 28px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.advertise-section .section-kicker { margin-bottom: 8px; }
+.advertise-section h2 { margin: 0; color: var(--ink); font: 600 27px/1.2 'Playfair Display', Georgia, serif; }
+.advertise-section p:not(.section-kicker) { max-width: 650px; margin: 9px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.home-advertise-button { min-height: 46px; padding: 0 17px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; border-radius: 6px; background: var(--green); color: #fff; font-size: 11px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.home-advertise-button:hover { background: #103126; }
+.home-advertise-email { grid-column: 2; justify-self: center; color: #65736a; font-size: 10px; text-decoration: none; }
+.home-advertise-email:hover { color: #718044; }
 .newsletter .section-kicker { color: var(--lime); }
 .newsletter h2 { margin: 0; font-size: 31px; }
 .newsletter-copy > p:last-child { margin: 9px 0 0; color: #d5e0d8; font-size: 13px; }
@@ -190,6 +209,8 @@ a { color: inherit; text-decoration: none; }
     .detail-gallery img:first-child, .detail-gallery .place-image-placeholder { height: 260px; }
     .detail-gallery img { height: 145px; }
     .detail-copy h1 { font-size: 35px; }
+    .place-directions { align-items: flex-start; flex-direction: column; padding: 21px; }
+    .directions-actions { align-items: flex-start; }
     .section-heading { align-items: start; }
     .section-heading h2 { max-width: 260px; }
     .section-heading .text-link { margin-top: 14px; font-size: 10px; }
@@ -266,15 +287,28 @@ a { color: inherit; text-decoration: none; }
 .people-promo .section-kicker { margin-bottom: 4px; }
 .people-promo p:not(.section-kicker) { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
 .people-promo .text-link { flex-shrink: 0; font-size: 12px; font-weight: 700; }
-.public-footer { width: 100%; border-top: 1px solid var(--line); background: #f3f3ec; color: #68736b; }
-.public-footer-inner { width: min(1240px, calc(100% - 64px)); margin: auto; padding: 27px 0 18px; display: grid; grid-template-columns: 1.1fr 1fr 1fr; align-items: center; gap: 20px 28px; }
-.footer-brand-block .footer-brand { color: var(--ink); font-size: 14px; }
-.footer-brand-block .brand-mark { width: 30px; height: 30px; font-size: 15px; }
-.footer-brand-block p { margin: 8px 0 0 40px; font-size: 11px; }
-.footer-nav, .footer-contact { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px 18px; font-size: 11px; }
-.footer-nav a:hover, .footer-contact a:hover { color: #718044; }
-.footer-contact { justify-content: flex-end; }
-.footer-copyright { grid-column: 1 / -1; padding-top: 13px; border-top: 1px solid #e1e3da; color: #778179; font-size: 10px; }
+.public-footer { width: 100%; border-top: 1px solid #ffffff24; background: #153f31; color: #d8e0d9; }
+.public-footer-inner { width: min(1300px, calc(100% - 64px)); margin: auto; padding: 48px 0 18px; display: grid; grid-template-columns: 1.15fr .8fr 1.1fr 1.15fr; align-items: start; gap: 34px 42px; }
+.footer-column { min-width: 0; display: flex; align-items: flex-start; flex-direction: column; gap: 11px; font-size: 11px; }
+.footer-brand-block .footer-brand { color: #fff; font-size: 15px; }
+.footer-brand-block .brand-mark { width: 32px; height: 32px; font-size: 15px; }
+.footer-brand-block p, .footer-contact p, .footer-subscribe p { max-width: 250px; margin: 3px 0 0; color: #aab8ad; font-size: 11px; line-height: 1.7; }
+.footer-nav strong, .footer-contact strong, .footer-subscribe > strong { margin: 0 0 3px; color: #849186; font-size: 9px; font-weight: 600; letter-spacing: .5px; }
+.footer-nav a, .footer-contact a { color: #edf1ed; text-decoration: none; }
+.footer-nav a:hover, .footer-contact a:hover { color: var(--lime); }
+.footer-contact a { overflow-wrap: anywhere; }
+.footer-subscribe-form { width: 100%; min-height: 48px; margin-top: 3px; padding: 3px 5px 3px 14px; display: flex; align-items: center; gap: 8px; border: 1px solid #d8e0d966; border-radius: 999px; }
+.footer-subscribe-form:focus-within { border-color: var(--lime); }
+.footer-subscribe-form input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: #fff; font: 11px 'DM Sans', sans-serif; }
+.footer-subscribe-form input::placeholder { color: #aab8ad; opacity: 1; }
+.footer-subscribe-form button { width: 36px; height: 36px; flex: 0 0 36px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: #fff; font-size: 16px; cursor: pointer; }
+.footer-subscribe-form button:hover { background: #ffffff18; color: var(--lime); }
+.footer-bottom { grid-column: 1 / -1; padding-top: 16px; display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: start; gap: 10px 28px; border-top: 1px solid #ffffff20; }
+.footer-copyright, .footer-location { margin: 0; color: #b2beb4; font-size: 10px; }
+.photo-credit-line { margin: 0; color: #93a096; font-size: 9px; line-height: 1.6; text-align: right; }
+.photo-credit-line strong { margin-right: 7px; color: #b2beb4; font-size: 9px; }
+.photo-credit-line a { color: #b2beb4; text-decoration: underline; text-underline-offset: 2px; }
+.photo-credit-line a:hover { color: var(--lime); }
 @media (max-width: 900px) {
     .topbar-inner { flex-wrap: wrap; gap: 10px 16px; padding: 13px 0; }
     .topbar-links { order: 3; flex-basis: 100%; justify-content: center; gap: 18px; }
@@ -285,10 +319,13 @@ a { color: inherit; text-decoration: none; }
     .topbar-links { gap: 10px 14px; flex-wrap: wrap; font-size: 10px; }
     .topbar-cta { min-height: 34px; padding: 0 10px; font-size: 10px; }
     .people-promo { align-items: flex-start; flex-direction: column; padding: 15px; }
-    .public-footer-inner { width: calc(100% - 36px); padding: 23px 0 16px; grid-template-columns: 1fr 1fr; gap: 19px 12px; }
-    .footer-nav { align-items: flex-start; flex-direction: column; gap: 9px; }
-    .footer-contact { align-items: flex-start; flex-direction: column; justify-content: flex-start; gap: 7px; grid-column: 1 / -1; padding-top: 12px; border-top: 1px solid #e1e3da; }
-    .footer-copyright { grid-column: 1 / -1; margin: 0; }
+    .public-footer-inner { width: calc(100% - 36px); padding: 32px 0 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 18px; }
+    .footer-bottom { grid-template-columns: 1fr; gap: 8px; }
+    .photo-credit-line { text-align: left; }
+}
+@media (max-width: 420px) {
+    .public-footer-inner { grid-template-columns: 1fr; gap: 23px; }
+    .footer-bottom { margin-top: 2px; }
 }
 @media (max-width: 760px) {
     .story-page { padding-top: 22px; padding-bottom: 48px; }
@@ -402,6 +439,10 @@ a { color: inherit; text-decoration: none; }
     .people-jump-links { width: min(100%, 450px); flex-direction: row; }
 }
 @media (max-width: 650px) {
+    .advertise-section { grid-template-columns: 1fr; gap: 14px; margin-bottom: 42px; padding: 25px 22px; }
+    .advertise-section h2 { font-size: 24px; }
+    .home-advertise-button { justify-self: start; }
+    .home-advertise-email { grid-column: 1; justify-self: start; }
     .auth-layout { width: calc(100% - 24px); min-height: auto; margin: 12px auto; grid-template-columns: 1fr; border-radius: 10px; }
     .auth-story { min-height: 270px; padding: 23px; }
     .auth-story-copy { padding: 35px 0 20px; }
@@ -445,6 +486,13 @@ a { color: inherit; text-decoration: none; }
 .business-listing-heading { margin: 8px 0 17px; }
 .business-listing-heading .section-kicker { margin-bottom: 6px; }
 .business-listing-heading h3 { margin: 0; color: var(--ink); font: 600 25px/1.2 'Playfair Display', Georgia, serif; }
+
+/* Keep the homepage advertising call-to-action readable before hover. */
+.advertise-section .home-advertise-button,
+.advertise-section .home-advertise-button:link,
+.advertise-section .home-advertise-button:visited { display: inline-flex; visibility: visible; opacity: 1; background: #153f31; color: #fff !important; }
+.advertise-section .home-advertise-button:hover,
+.advertise-section .home-advertise-button:focus-visible { background: #0e3024; color: #fff !important; }
 @media (max-width: 900px) {
     .featured-business-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .advertise-banner { align-items: flex-start; flex-direction: column; gap: 18px; }

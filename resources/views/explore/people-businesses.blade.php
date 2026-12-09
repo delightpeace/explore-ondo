@@ -80,6 +80,6 @@
         </section>
         <aside class="people-submit"><p class="section-kicker">Know someone we should feature?</p><p>Explore the places directory to discover more of the people and businesses around Ondo.</p><a class="text-link" href="{{ route('explore.index') }}">Explore Ondo places <span aria-hidden="true">→</span></a></aside>
     </main>
-    <footer class="public-footer"><div class="public-footer-inner"><div class="footer-brand-block"><a class="brand footer-brand" href="{{ route('home') }}"><img class="brand-mark" src="{{ asset('ondo-sun-mark.svg') }}" alt=""><span>Explore Ondo</span></a><p>Discover the Sunshine State.</p></div><nav class="footer-nav" aria-label="Footer navigation"><a href="{{ route('explore.index') }}">Explore places</a><a href="{{ route('about-ondo') }}">About Ondo</a><a href="{{ route('people-businesses') }}">People & businesses</a></nav><div class="footer-contact"><span>Made with care in Ondo, Nigeria</span><a href="{{ route('home') }}#newsletter">Stay connected</a></div><small class="footer-copyright">© {{ date('Y') }} Explore Ondo</small></div></footer>
+    @include('partials.public-footer')
 </body>
 </html>

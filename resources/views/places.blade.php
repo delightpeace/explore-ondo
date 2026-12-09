@@ -82,11 +82,6 @@
         @include('partials.admin-sidebar')
         <main class="admin-page-content">
         <section class="page-heading">
-            <div>
-                <p class="eyebrow">Your city guide workspace</p>
-                <h1>Place manager</h1>
-                <p class="page-intro">Add, update and organize the places visitors can discover in Ondo.</p>
-            </div>
             <a class="button button-light" href="{{ route('newsletter.subscribers') }}">View newsletter signups <span aria-hidden="true">→</span></a>
         </section>
 
@@ -174,7 +169,7 @@
                         <article class="place-card">
                             @if ($place->images->isNotEmpty())
                                 @php($coverImage = $place->images->first())
-                                <img class="place-cover" src="{{ $coverImage->path ? asset('storage/' . $coverImage->path) : asset($coverImage->url) }}" alt="{{ $coverImage->label ?: $place->name }}" loading="lazy">
+                                <img class="place-cover" src="{{ $coverImage->path ? asset('storage/'.$coverImage->path) : (\Illuminate\Support\Str::startsWith($coverImage->url, 'http') ? $coverImage->url : asset($coverImage->url)) }}" alt="{{ $coverImage->label ?: $place->name }}" loading="lazy">
                             @else
                                 <div class="place-cover-placeholder" aria-label="No photo added">✳</div>
                             @endif

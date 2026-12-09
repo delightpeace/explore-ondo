@@ -11,6 +11,6 @@
         <a href="{{ route('newsletter.subscribers') }}" class="{{ request()->routeIs('newsletter.subscribers') ? 'is-active' : '' }}" @if (request()->routeIs('newsletter.subscribers')) aria-current="page" @endif><span aria-hidden="true">✉</span> Newsletter emails</a>
     </nav>
     <div class="admin-sidebar-bottom">
-        <a href="{{ route('logout') }}">Log out</a>
+        <a href="{{ route('home') }}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span> View website</a>
     </div>
 </aside>

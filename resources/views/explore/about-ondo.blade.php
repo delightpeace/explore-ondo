@@ -19,6 +19,6 @@
             <article class="king-card"><p class="section-kicker">The present Osemawe</p><p class="king-number">44th</p><h2>Oba Dr. Victor Adesimbo Ademefun Kiladejo</h2><p class="king-title">Jilo III · Osemawe of Ondo Kingdom</p><p>Oba Kiladejo ascended the throne in 2006. He is the current traditional ruler of Ondo Kingdom.</p><a class="button" href="https://monarch-osemawe44th.org/biography-of-his-royal-majesty/" target="_blank" rel="noopener noreferrer">Read the royal biography ↗</a><p class="source-note">The title and reign dates follow the official royal biography.</p></article>
         </section>
     </main>
-    <footer class="public-footer"><div class="public-footer-inner"><div class="footer-brand-block"><a class="brand footer-brand" href="{{ route('home') }}"><img class="brand-mark" src="{{ asset('ondo-sun-mark.svg') }}" alt=""><span>Explore Ondo</span></a><p>Discover the Sunshine State.</p></div><nav class="footer-nav" aria-label="Footer navigation"><a href="{{ route('explore.index') }}">Explore places</a><a href="{{ route('about-ondo') }}">About Ondo</a><a href="{{ route('people-businesses') }}">People & businesses</a></nav><div class="footer-contact"><span>Made with care in Ondo, Nigeria</span><a href="{{ route('home') }}#newsletter">Stay connected</a></div><small class="footer-copyright">© {{ date('Y') }} Explore Ondo</small></div></footer>
+    @include('partials.public-footer')
 </body>
 </html>

@@ -16,7 +16,7 @@
         <article class="place-detail">
             <div class="detail-gallery">
                 @forelse ($place->images as $image)
-                    <img src="{{ asset('storage/' . $image->path) }}" alt="{{ $image->label ?: $place->name }}" loading="lazy">
+                    <img src="{{ $image->path ? asset('storage/'.$image->path) : $image->url }}" alt="{{ $image->label ?: $place->name }}" loading="lazy">
                 @empty
                     <div class="place-image-placeholder"><span>✳</span><small>Discover Ondo</small></div>
                 @endforelse
@@ -26,10 +26,22 @@
                 <h1>{{ $place->name }}</h1>
                 <p class="detail-address">⌖ {{ $place->address }}</p>
                 <div class="detail-description">{{ $place->description }}</div>
-                <a class="button" href="https://www.google.com/maps/search/?api=1&query={{ $place->lat !== null && $place->lng !== null ? urlencode($place->lat . ',' . $place->lng) : urlencode($place->name . ', ' . $place->address . ', Ondo, Nigeria') }}" target="_blank" rel="noopener noreferrer">Get directions ↗</a>
             </div>
         </article>
+        @php($mapDestination = $place->lat !== null && $place->lng !== null ? $place->lat.','.$place->lng : $place->name.', '.$place->address.', Ondo, Nigeria')
+        <section class="place-directions" aria-labelledby="directions-title">
+            <div class="directions-copy">
+                <p class="section-kicker">GETTING HERE</p>
+                <h2 id="directions-title">Find your way to {{ $place->name }}</h2>
+                <p>Use Google Maps for a route from your current location.</p>
+                <span class="directions-address">⌖ {{ $place->address }}</span>
+            </div>
+            <div class="directions-actions">
+                <a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ urlencode($mapDestination) }}" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query={{ urlencode($mapDestination) }}" target="_blank" rel="noopener noreferrer">Open place in Google Maps</a>
+            </div>
+        </section>
     </main>
-    <footer class="public-footer"><div class="public-footer-inner"><div class="footer-brand-block"><a class="brand footer-brand" href="{{ route('home') }}"><img class="brand-mark" src="{{ asset('ondo-sun-mark.svg') }}" alt=""><span>Explore Ondo</span></a><p>Discover the Sunshine State.</p></div><nav class="footer-nav" aria-label="Footer navigation"><a href="{{ route('explore.index') }}">Explore places</a><a href="{{ route('about-ondo') }}">About Ondo</a><a href="{{ route('people-businesses') }}">People & businesses</a></nav><div class="footer-contact"><span>Made with care in Ondo, Nigeria</span><a href="{{ route('home') }}#newsletter">Stay connected</a></div><small class="footer-copyright">© {{ date('Y') }} Explore Ondo</small></div></footer>
+    @include('partials.public-footer')
 </body>
 </html>

@@ -52,11 +52,12 @@
                     <article class="place-card">
                         @if ($place->images->isNotEmpty())
                             @php($coverImage = $place->images->first())
-                            <a class="place-image-wrap" href="{{ route('explore.show', $place) }}"><img class="place-image" src="{{ asset('storage/' . $coverImage->path) }}" alt="{{ $coverImage->label ?: $place->name }}" loading="lazy"></a>
+                            <a class="place-image-wrap" href="{{ route('explore.show', $place) }}"><img class="place-image" src="{{ $coverImage->path ? asset('storage/'.$coverImage->path) : $coverImage->url }}" alt="{{ $coverImage->label ?: $place->name }}" loading="lazy"></a>
                         @else
                             <a class="place-image-placeholder" href="{{ route('explore.show', $place) }}"><span>✳</span><small>Discover Ondo</small></a>
                         @endif
-                        <div class="place-card-body"><p class="place-location">{{ $categories[$place->category] ?? 'Ondo City' }}</p><h2><a href="{{ route('explore.show', $place) }}">{{ $place->name }}</a></h2><p class="place-description">{{ \Illuminate\Support\Str::limit($place->description, 125) }}</p><a class="place-action" href="{{ route('explore.show', $place) }}">View details <span>→</span></a></div>
+                        @php($mapDestination = $place->lat !== null && $place->lng !== null ? $place->lat.','.$place->lng : $place->name.', '.$place->address.', Ondo, Nigeria')
+                        <div class="place-card-body"><p class="place-location">{{ $categories[$place->category] ?? 'Ondo City' }}</p><h2><a href="{{ route('explore.show', $place) }}">{{ $place->name }}</a></h2><p class="place-description">{{ \Illuminate\Support\Str::limit($place->description, 125) }}</p><div class="place-card-actions"><a class="place-action" href="{{ route('explore.show', $place) }}">View details <span>→</span></a><a class="place-action" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ urlencode($mapDestination) }}" target="_blank" rel="noopener noreferrer">Directions ↗</a></div></div>
                     </article>
                 @endforeach
             </div>
@@ -65,6 +66,6 @@
             <div class="empty-places"><span>✳</span><h3>No places found yet</h3><p>Try another category or search term, or check back as the city guide grows.</p><a class="text-link" href="{{ route('explore.index') }}">View all places →</a></div>
         @endif
     </main>
-    <footer class="public-footer"><div class="public-footer-inner"><div class="footer-brand-block"><a class="brand footer-brand" href="{{ route('home') }}"><img class="brand-mark" src="{{ asset('ondo-sun-mark.svg') }}" alt=""><span>Explore Ondo</span></a><p>Discover the Sunshine State.</p></div><nav class="footer-nav" aria-label="Footer navigation"><a href="{{ route('explore.index') }}">Explore places</a><a href="{{ route('about-ondo') }}">About Ondo</a><a href="{{ route('people-businesses') }}">People & businesses</a></nav><div class="footer-contact"><span>Made with care in Ondo, Nigeria</span><a href="{{ route('home') }}#newsletter">Stay connected</a></div><small class="footer-copyright">© {{ date('Y') }} Explore Ondo</small></div></footer>
+    @include('partials.public-footer')
 </body>
 </html>
