@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Explore Ondo sunshine mark">
-  <circle cx="24" cy="24" r="23" fill="#d7e889"/>
-  <g fill="none" stroke="#153f31" stroke-linecap="round" stroke-width="2.2">
-    <circle cx="24" cy="24" r="5" fill="#153f31"/>
-    <path d="M24 8v7M24 33v7M8 24h7m18 0h7M12.7 12.7l5 5m12.6 12.6 5 5m0-22.6-5 5m-12.6 12.6-5 5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Ondo State sun logo">
+  <g fill="none" stroke="#f25d27" stroke-linecap="round" stroke-width="2.8">
+    <path d="M24 2.8v5.4M24 39.8v5.4M2.8 24h5.4m31.6 0h5.4M9 9l3.8 3.8m22.4 22.4L39 39M39 9l-3.8 3.8M12.8 35.2 9 39"/>
+    <path d="m14.2 4.8 2 5m15.6 28.4 2 5M4.8 14.2l5 2m28.4 15.6 5 2m-1.4-19.6-5 2M9.8 31.8l-5 2m28.4-26.9-2 5m-15.6 28.4-2 5"/>
   </g>
+  <circle cx="24" cy="24" r="12.1" fill="#f9d83c" stroke="#f25d27" stroke-width="1.4"/>
+  <text x="24" y="25.9" text-anchor="middle" fill="#315c32" font-family="Arial, sans-serif" font-size="5.5" font-weight="700">STATE</text>
 </svg>
