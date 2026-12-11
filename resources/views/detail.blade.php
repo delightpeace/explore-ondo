@@ -17,12 +17,19 @@
         }
 
         .container {
-            max-width: 600px;
-            margin: auto;
+            width: min(100%, 880px);
+            max-width: 880px;
+            margin: 0 auto;
             background-color: white;
-            padding: 30px;
+            padding: 30px clamp(20px, 3vw, 36px);
             border-radius: 10px;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .admin-page-content .container {
+            width: min(100%, 880px);
+            max-width: 880px;
+            margin: 0 auto;
         }
 
         h1 {
@@ -42,7 +49,8 @@
         }
 
         input, textarea {
-            width: 100%;
+            display: block;
+            width: min(100%, 640px);
             padding: 12px;
             margin-top: 8px;
             border: 1px solid #ccc;
@@ -56,8 +64,19 @@
             resize: vertical;
         }
 
+        select {
+            display: block;
+            width: min(100%, 420px);
+            margin-top: 8px;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background: #fff;
+            font-size: 15px;
+        }
+
         button {
-            width: 100%;
+            width: min(100%, 220px);
             background-color: #198754;
             color: white;
             padding: 13px;
@@ -153,6 +172,11 @@
             color: red;
             font-size: 14px;
         }
+
+        @media (max-width: 640px) {
+            body { padding: 24px 14px; }
+            .container { padding: 24px 18px; }
+        }
     </style>
 </head>
 
@@ -163,8 +187,6 @@
     @include('partials.admin-sidebar')
     <main class="admin-page-content">
 <div class="container">
-
-    <h1>Edit Place</h1>
 
     <p class="intro">
         Ondo is a city rich in history and culture.
@@ -199,7 +221,7 @@
         @endif
     </section>
 
-    <form action="{{ route('places.update', $place->id) }}"
+    <form class="place-edit-form" action="{{ route('places.update', $place->id) }}"
           method="POST"
           enctype="multipart/form-data">
 

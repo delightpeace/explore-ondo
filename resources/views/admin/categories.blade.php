@@ -30,7 +30,7 @@
     <div class="admin-shell">
         @include('partials.admin-sidebar')
         <main class="admin-page-content">
-            <div class="page-title"><p class="eyebrow">Public directory setup</p><h1>Categories</h1><p>Add, rename and arrange categories shown on the homepage and directory.</p></div>
+            <div class="page-title"><p class="eyebrow">Public directory setup</p><p>Add, rename and arrange categories shown on the homepage and directory.</p></div>
             @if (session('status'))<div class="notice" role="status">{{ session('status') }}</div>@endif
             @if ($errors->any())<div class="notice" role="alert"><ul style="margin:0;padding-left:18px">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
             <div class="admin-columns">

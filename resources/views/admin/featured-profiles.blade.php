@@ -30,7 +30,7 @@
     <div class="admin-shell">
         @include('partials.admin-sidebar')
         <main class="admin-page-content">
-            <div class="page-title"><p class="eyebrow">Public directory content</p><h1>People & businesses</h1><p>Edit the featured profiles shown on the public page. Place listings are still managed under Places.</p></div>
+            <div class="page-title"><p class="eyebrow">Public directory content</p><p>Edit the featured profiles shown on the public page. Place listings are still managed under Places.</p></div>
             @if (session('status'))<div class="notice" role="status">{{ session('status') }}</div>@endif
             @if ($errors->any())<div class="notice" role="alert"><ul style="margin:0;padding-left:18px">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
             <div class="profile-layout">

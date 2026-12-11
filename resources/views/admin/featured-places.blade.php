@@ -11,6 +11,11 @@
         h1,h2,p { margin-top:0; }.page-title h1 { margin-bottom:7px; font:600 36px 'Playfair Display',Georgia,serif; }.page-title p:last-child,.panel-intro { color:#68736b; font-size:12px; line-height:1.7; }
         .notice { margin-bottom:16px; padding:12px 14px; border-radius:6px; background:#e8f1dd; color:#30552f; font-size:12px; }
         .featured-panel { padding:21px; border:1px solid #e4e8df; border-radius:10px; background:#fff; box-shadow:0 5px 22px #1c2b2408; }
+        .featured-search { margin:0 0 14px; }
+        .featured-search input { width:min(100%,520px); min-height:44px; padding:0 14px; border:1px solid #dce2d8; border-radius:7px; font:14px 'Inter',Arial,sans-serif; }
+        .featured-search input:focus { border-color:#78905c; outline:3px solid #78905c2e; }
+        .place-option[hidden] { display:none; }
+        .search-empty { display:none; margin:0; padding:20px; color:#68736b; font-size:13px; }
         .selection-bar { position:sticky; top:8px; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:17px; padding:13px 15px; border:1px solid #dce2d8; border-radius:7px; background:#fbfcf8; }
         .selection-bar p { margin:0; color:#566359; font-size:11px; }.selection-bar strong { color:#153f31; }
         .button { min-height:40px; padding:0 17px; border:0; border-radius:5px; background:#153f31; color:#fff; font:700 11px 'DM Sans',Arial,sans-serif; cursor:pointer; }.button:hover { background:#0e3024; }
@@ -30,12 +35,15 @@
     <div class="admin-shell">
         @include('partials.admin-sidebar')
         <main class="admin-page-content">
-            <header class="page-title"><p class="eyebrow">Homepage content</p><h1>Featured destinations</h1><p>Choose up to six places to show in the homepage’s Popular Places section.</p></header>
+            <header class="page-title"><p class="eyebrow">Homepage content</p><p>Choose up to six places to show in the homepage’s Popular Places section.</p></header>
             @if (session('status'))<div class="notice" role="status">{{ session('status') }}</div>@endif
             <section class="featured-panel">
                 @if ($errors->any())<p class="form-error" role="alert">{{ $errors->first() }}</p>@endif
                 <form method="post" action="{{ route('admin.featured-places.update') }}">
                     @csrf @method('put')
+                    <div class="featured-search">
+                        <input id="featured-place-search" type="search" aria-label="Search places" placeholder="Search places by name or category" autocomplete="off">
+                    </div>
                     <div class="selection-bar"><p><strong>Selected:</strong> <span id="selected-count">{{ $places->where('is_featured', true)->count() }}</span> of 6 places</p><button class="button" type="submit">Save featured places</button></div>
                     <div class="place-options">
                         @forelse ($places as $place)
@@ -53,6 +61,7 @@
                             <p class="panel-intro">Add places first, then return here to select the homepage destinations.</p>
                         @endforelse
                     </div>
+                    <p class="search-empty" id="featured-search-empty" role="status">No places match your search.</p>
                 </form>
             </section>
         </main>
@@ -60,6 +69,18 @@
     <script>
         const featuredChecks = [...document.querySelectorAll('.place-option input')];
         const selectedCount = document.getElementById('selected-count');
+        const searchInput = document.getElementById('featured-place-search');
+        const searchEmpty = document.getElementById('featured-search-empty');
+        searchInput.addEventListener('input', () => {
+            const query = searchInput.value.trim().toLocaleLowerCase();
+            let visibleCount = 0;
+            document.querySelectorAll('.place-option').forEach((card) => {
+                const matches = card.textContent.toLocaleLowerCase().includes(query);
+                card.hidden = !matches;
+                if (matches) visibleCount++;
+            });
+            searchEmpty.style.display = visibleCount ? 'none' : 'block';
+        });
         featuredChecks.forEach((checkbox) => checkbox.addEventListener('change', () => {
             const checked = featuredChecks.filter((item) => item.checked);
             if (checked.length > 6) {

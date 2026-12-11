@@ -30,7 +30,6 @@
         @include('partials.admin-sidebar')
         <main class="admin-page-content">
             <div class="profile-page">
-                <h1>Profile & settings</h1>
                 <p class="intro">Manage your administrator details, profile picture and password.</p>
                 @if (session('status'))<div class="profile-notice" role="status">{{ session('status') }}</div>@endif
 

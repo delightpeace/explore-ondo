@@ -1,7 +1,25 @@
 <header class="admin-topbar">
-    @if (request()->routeIs('places*'))
-        <span class="admin-topbar-title">Place manager</span>
-    @endif
+    <h1 class="admin-topbar-title">
+        @if (request()->routeIs('places.edit', 'places.update', 'places.image.*', 'places.delete'))
+            Edit place
+        @elseif (request()->routeIs('places*'))
+            Place manager
+        @elseif (request()->routeIs('admin.dashboard'))
+            Dashboard
+        @elseif (request()->routeIs('admin.categories*'))
+            Categories
+        @elseif (request()->routeIs('admin.featured-places*'))
+            Featured destinations
+        @elseif (request()->routeIs('admin.featured-profiles*'))
+            People & businesses
+        @elseif (request()->routeIs('admin.profile*'))
+            Profile & settings
+        @elseif (request()->routeIs('newsletter.subscribers'))
+            Newsletter signups
+        @else
+            Admin workspace
+        @endif
+    </h1>
     <details class="admin-profile-menu">
         <summary aria-label="Open profile menu">
             @if (auth()->user()->profile_photo_path)

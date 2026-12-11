@@ -25,7 +25,6 @@
         @include('partials.admin-sidebar')
         <main class="admin-page-content">
         <a class="back" href="{{ route('places') }}">← Back to place manager</a>
-        <h1>Newsletter signups</h1>
         <p>{{ $subscribers->total() }} email {{ \Illuminate\Support\Str::plural('address', $subscribers->total()) }} signed up for Explore Ondo updates.</p>
         @if ($subscribers->isNotEmpty())
             <table>
