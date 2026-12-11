@@ -63,7 +63,7 @@ class ExploreController extends Controller
             ->with('images')
             ->whereIn('category', ['food', 'stays', 'markets', 'services', 'health'])
             ->orderBy('name')
-            ->limit(4)
+            ->limit(3)
             ->get();
         $businesses->each(fn (Place $place) => $this->addFallbackImage($place));
         $people = FeaturedProfile::where('type', 'person')->orderBy('sort_order')->orderBy('name')->get();

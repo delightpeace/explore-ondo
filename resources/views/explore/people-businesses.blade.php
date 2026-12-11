@@ -14,7 +14,7 @@
     <main class="content-width people-page">
         <a class="text-link back-link" href="{{ route('home') }}">← Back to Explore Ondo</a>
         <section class="people-hero">
-            <div><p class="section-kicker">The people behind the place</p><h1>People & businesses<br>of Ondo.</h1><p class="story-lede">Meet people with Ondo roots and find the local places and businesses that bring the city to life.</p></div>
+            <div><h1>People & businesses<br>of Ondo.</h1><p class="story-lede">Meet people with Ondo roots and find the local places and businesses that bring the city to life.</p></div>
             <nav class="people-jump-links" aria-label="On this page"><a href="#notable-people">Notable people <span>↘</span></a><a href="#local-businesses">Local businesses <span>↘</span></a></nav>
         </section>
 
@@ -80,7 +80,7 @@
                 <div class="business-empty"><h3>Local listings are coming soon.</h3><p>We’re adding places and businesses to the Ondo City directory.</p><a class="text-link" href="{{ route('explore.index') }}">Browse the directory →</a></div>
             @endif
         </section>
-        <aside class="people-submit"><p class="section-kicker">Know someone we should feature?</p><p>Explore the places directory to discover more of the people and businesses around Ondo.</p><a class="text-link" href="{{ route('explore.index') }}">Explore Ondo places <span aria-hidden="true">→</span></a></aside>
+        <aside class="people-submit"><p class="section-kicker">Know a person or business we should feature?</p><p>Email <a class="text-link" href="mailto:delightadebisi056@gmail.com?subject=Explore%20Ondo%20feature%20suggestion">us</a> or call <a class="text-link" href="tel:+2347033410902">0703 341 0902</a>.</p></aside>
     </main>
     @include('partials.public-footer')
 </body>
