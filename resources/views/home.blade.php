@@ -31,7 +31,6 @@
         <section class="hero" aria-labelledby="hero-title">
             <div class="hero-shade"></div>
             <div class="hero-content">
-                <p class="eyebrow">A city of heritage, warmth & everyday wonder</p>
                 <h1 id="hero-title">Find your place<br>in Ondo.</h1>
                 <p class="hero-copy">From the heart of Ekimogun to the places locals love, discover the people, places and stories that make this city feel like home.</p>
                 <a class="button button-lime" href="#discover">Explore the city <span aria-hidden="true">→</span></a>
@@ -49,7 +48,7 @@
 
         <section class="category-grid content-width" aria-label="Explore by category">
             @forelse ($categories as $category)
-                <a class="category-card {{ $category->card_class }}" href="{{ route('explore.index', ['category' => $category->slug]) }}" @if ($category->image_url) style="background-image: linear-gradient(180deg, #102e2466, #102e24e8), url('{{ $category->image_url }}'); background-position: center; background-size: cover; color: white;" @endif>
+                <a class="category-card {{ $category->card_class }}" href="{{ route('explore.index', ['category' => $category->slug]) }}" @if ($category->image_path || $category->image_url) style="background-image: linear-gradient(180deg, #102e2466, #102e24e8), url('{{ $category->image_path ? asset('storage/'.$category->image_path) : $category->image_url }}'); background-position: center; background-size: cover; color: white;" @endif>
                     <span class="category-symbol" aria-hidden="true">{{ $category->symbol }}</span>
                     <strong>{{ $category->name }}</strong>
                     <span>{{ $category->description ?: 'Explore places in this category.' }} <b aria-hidden="true">↗</b></span>
@@ -104,18 +103,16 @@
 
         <section class="about-section content-width" id="about">
             <div class="about-mark" aria-hidden="true">O</div>
-            <div><p class="section-kicker">Rooted in Ekimogun</p><h2>Get to know Ondo.</h2><p>Ondo City is a place of deep Yoruba heritage, a welcoming community and a rhythm all its own. Meet the city and learn about its present Osemawe.</p><a class="text-link" href="{{ route('about-ondo') }}">Discover Ondo City and its king <span aria-hidden="true">→</span></a></div>
+            <div><h2>Get to know Ondo.</h2><p>Ondo City is a place of deep Yoruba heritage, a welcoming community and a rhythm all its own. Meet the city and learn about its present Osemawe.</p><a class="text-link" href="{{ route('about-ondo') }}">Discover Ondo City and its king <span aria-hidden="true">→</span></a></div>
         </section>
 
         <section class="quote-section content-width">
-            <p class="section-kicker">Take the scenic route</p>
             <blockquote>“The best journeys don’t just show you somewhere new. They help you see it differently.”</blockquote>
             <p class="quote-caption">Your next chapter starts in Ondo</p>
         </section>
 
         <section class="advertise-section content-width" aria-labelledby="advertise-title">
             <div>
-                <p class="section-kicker">Grow with Explore Ondo</p>
                 <h2 id="advertise-title">Have a business or story to share?</h2>
                 <p>We welcome local businesses, notable people and community projects who would like to be featured or advertise on Explore Ondo.</p>
             </div>

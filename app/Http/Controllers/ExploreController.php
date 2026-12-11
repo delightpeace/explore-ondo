@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Place;
 use App\Models\Category;
 use App\Models\FeaturedProfile;
+use App\Models\Place;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -63,6 +63,7 @@ class ExploreController extends Controller
             ->with('images')
             ->whereIn('category', ['food', 'stays', 'markets', 'services', 'health'])
             ->orderBy('name')
+            ->limit(4)
             ->get();
         $businesses->each(fn (Place $place) => $this->addFallbackImage($place));
         $people = FeaturedProfile::where('type', 'person')->orderBy('sort_order')->orderBy('name')->get();

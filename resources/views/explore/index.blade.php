@@ -21,18 +21,19 @@
             <button class="directory-search-button" type="submit">Search</button>
         </form>
         @unless ($selectedCategory)
-            <nav class="directory-filters" aria-label="Filter places by category"><a class="is-active" href="{{ route('explore.index') }}">All places</a>@foreach ($categories as $slug => $label)<a href="{{ route('explore.index', ['category' => $slug]) }}">{{ $label }}</a>@endforeach</nav>
+            <nav class="directory-filters" aria-label="Filter places by category"><a class="is-active" href="{{ route('explore.index') }}" aria-current="page">All places</a>@foreach ($categories as $slug => $label)<a href="{{ route('explore.index', ['category' => $slug]) }}">{{ $label }}</a>@endforeach</nav>
         @endunless
         @if ($selectedCategory === 'motor-parks')
             <section class="directory-feature" aria-labelledby="transport-title">
-                <p class="section-kicker">Getting around Ondo</p><h2 id="transport-title">Motor parks & transport points</h2>
-                <p class="directory-intro">Local reporting names these parks and transport areas in Ondo. Routes and operating times can change; check with drivers before travelling.</p>
+                <h2 id="transport-title">Motor parks & transport points</h2>
                 <div class="directory-feature-grid">
-                    @foreach ([['Ife Garage Motor Park', 'Ife Garage, Ondo City'], ['Akure Motor Park', 'Ondo–Akure Road, Ondo City'], ['Oka Motor Park', 'Oka, Ondo City'], ['Bolorunduro Motor Park', 'Bolorunduro, Ondo East']] as [$park, $area])
-                        <article class="directory-feature-card"><p class="place-location">Transport · {{ $area }}</p><h3>{{ $park }}</h3><a class="place-action" href="https://www.google.com/maps/search/?api=1&query={{ urlencode($park . ', ' . $area . ', Ondo, Nigeria') }}" target="_blank" rel="noopener noreferrer">Find on map <span>↗</span></a></article>
+                    @foreach ([['Ife Garage Motor Park', 'Ife Garage, Ondo City', 'A major transport hub serving routes towards Ile-Ife and other destinations. Confirm available services locally.'], ['Akure Motor Park', 'Ondo–Akure Road, Ondo City', 'A motor park serving travel from Ondo City towards Akure and other routes. Confirm available services locally.'], ['Oka Motor Park', 'Oka, Ondo City', 'A motor park and transport point serving the Oka area. Confirm routes and services locally.'], ['Bolorunduro Motor Park', 'Bolorunduro, Ondo East', 'A motor park and transport point serving Bolorunduro and nearby communities. Confirm routes and services locally.']] as [$park, $area, $description])
+                        <article class="place-card">
+                            <a class="place-image-placeholder" href="https://www.google.com/maps/search/?api=1&query={{ urlencode($park . ', ' . $area . ', Ondo, Nigeria') }}" target="_blank" rel="noopener noreferrer" aria-label="Find {{ $park }} on the map"><span>✳</span><small>Discover Ondo</small></a>
+                            <div class="place-card-body"><p class="place-location">Motor parks & transport</p><h2>{{ $park }}</h2><p class="place-description">{{ $description }}</p><div class="place-card-actions"><a class="place-action" href="https://www.google.com/maps/search/?api=1&query={{ urlencode($park . ', ' . $area . ', Ondo, Nigeria') }}" target="_blank" rel="noopener noreferrer">Find on map <span>↗</span></a></div></div>
+                        </article>
                     @endforeach
                 </div>
-                <p class="source-note">Park names reported by <a href="https://tribuneonlineng.com/ondo-lawmaker-makinde-lays-foundation-of-four-ultra-mordern-motor-parks/" target="_blank" rel="noopener noreferrer">Nigerian Tribune</a>.</p>
             </section>
         @endif
         <div class="directory-results"><span>{{ $places->total() }} {{ \Illuminate\Support\Str::plural('place', $places->total()) }}</span>@if ($search)<span>matching “{{ $search }}”</span>@endif</div>

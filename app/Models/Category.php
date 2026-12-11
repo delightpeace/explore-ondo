@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Category extends Model
 {
-    protected $fillable = ['name', 'slug', 'description', 'symbol', 'image_url', 'sort_order'];
+    protected $fillable = ['name', 'slug', 'description', 'symbol', 'image_url', 'image_path', 'sort_order'];
 
     public function places(): HasMany
     {

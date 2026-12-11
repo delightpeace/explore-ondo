@@ -35,7 +35,7 @@
     <div class="admin-shell">
         @include('partials.admin-sidebar')
         <main class="admin-page-content">
-            <header class="page-title"><p class="eyebrow">Homepage content</p><p>Choose up to six places to show in the homepage’s Popular Places section.</p></header>
+            <header class="page-title"><p>Choose up to six places to show in the homepage’s Popular Places section.</p></header>
             @if (session('status'))<div class="notice" role="status">{{ session('status') }}</div>@endif
             <section class="featured-panel">
                 @if ($errors->any())<p class="form-error" role="alert">{{ $errors->first() }}</p>@endif

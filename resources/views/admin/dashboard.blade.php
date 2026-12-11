@@ -59,7 +59,7 @@
         @include('partials.admin-sidebar')
         <main class="admin-page-content">
             <header class="dashboard-header">
-                <div><p class="eyebrow">Your workspace</p><p>Welcome back, {{ auth()->user()->name }}. Here’s how your city guide is doing.</p></div>
+                <div><p>Welcome back, {{ auth()->user()->name }}. Here’s how your city guide is doing.</p></div>
                 <time class="dashboard-date" datetime="{{ now()->toDateString() }}">{{ now()->format('l, F j, Y') }}</time>
             </header>
 

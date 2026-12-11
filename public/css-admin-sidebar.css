@@ -166,7 +166,9 @@ body {
     align-items: center;
     gap: 11px;
     padding: 2px 5px 18px;
+    margin-bottom: 16px;
     flex: 0 0 auto;
+    border-bottom: 1px solid #ffffff30;
     color: #fff;
     text-decoration: none;
 }
